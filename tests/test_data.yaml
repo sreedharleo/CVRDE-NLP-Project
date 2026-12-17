@@ -1,0 +1,247 @@
+# 15-20 examples per bucket (including messy phrasing) + 20 off-topic examples
+cases:
+  fetch_deliver:
+    - text: "Peaches, get me some water"
+      expected_slots: {item: "water", destination: "speaker_location"}
+    - text: "Peaches, I'm thirsty"
+      expected_slots: {item: "water"}
+    - text: "bring me a glass of cold water"
+      expected_slots: {item: "water", variant: "cold"}
+    - text: "fetch the parcel from the front door"
+      expected_slots: {item: "parcel", source: "front_door"}
+    - text: "deliver this folder to the lab"
+      expected_slots: {item: "folder", destination: "lab"}
+    - text: "grab two bottles of orange juice from the kitchen"
+      expected_slots: {item: "juice", variant: "orange", quantity: 2, source: "kitchen"}
+    - text: "get me my charger from the bedroom"
+      expected_slots: {item: "charger", source: "bedroom"}
+    - text: "bring black coffee to the conference room"
+      expected_slots: {item: "coffee", variant: "black", destination: "conference_room"}
+    - text: "pick up the medicine from the bedroom"
+      expected_slots: {item: "medicine", source: "bedroom"}
+    - text: "hand me the screwdriver from the garage"
+      expected_slots: {item: "screwdriver", source: "garage"}
+    - text: "can you bring three notebooks to the office"
+      expected_slots: {item: "notebook", quantity: 3, destination: "office"}
+    - text: "Peaches, I'm hungry, get me some food"
+      expected_slots: {item: "food"}
+    - text: "get me green tea from the kitchen"
+      expected_slots: {item: "tea", variant: "green", source: "kitchen"}
+    - text: "fetch my keys from the front door right now"
+      expected_slots: {item: "keys", source: "front_door", priority: "high"}
+    - text: "bring RO water to the living room"
+      expected_slots: {item: "water", variant: "ro", destination: "living_room"}
+
+  navigate_move:
+    - text: "Peaches, go to the kitchen"
+      expected_slots: {destination: "kitchen"}
+    - text: "move to the bedroom slowly"
+      expected_slots: {destination: "bedroom", speed: "slow"}
+    - text: "navigate to charging dock via the hallway"
+      expected_slots: {destination: "charging_dock", route_preference: "via_hallway"}
+    - text: "head to the front door"
+      expected_slots: {destination: "front_door"}
+    - text: "come here right now"
+      expected_slots: {destination: "living_room", deadline: "immediately"}
+    - text: "walk to the conference room"
+      expected_slots: {destination: "conference_room"}
+    - text: "return to dock immediately"
+      expected_slots: {destination: "dock", deadline: "immediately"}
+    - text: "go to the garden via the patio"
+      expected_slots: {destination: "garden", route_preference: "via_patio"}
+    - text: "move fast to the garage"
+      expected_slots: {destination: "garage", speed: "fast"}
+    - text: "take the scenic route to the garden"
+      expected_slots: {destination: "garden", route_preference: "scenic"}
+    - text: "navigate to the bathroom"
+      expected_slots: {destination: "bathroom"}
+    - text: "head to the living room"
+      expected_slots: {destination: "living_room"}
+    - text: "go to the office quickly"
+      expected_slots: {destination: "office", speed: "fast"}
+    - text: "follow me"
+      expected_slots: {destination: "follow_speaker"}
+    - text: "walk slowly to the front door"
+      expected_slots: {destination: "front_door", speed: "slow"}
+
+  information_query:
+    - text: "Peaches, what is the weather today"
+      expected_slots: {time_scope: "today"}
+    - text: "tell me the current time"
+      expected_slots: {time_scope: "current"}
+    - text: "who is the prime minister of India"
+      expected_slots: {target: "India"}
+    - text: "what is the battery level"
+      expected_slots: {topic: "battery level"}
+    - text: "how far is the kitchen"
+      expected_slots: {topic: "kitchen"}
+    - text: "check tomorrow's forecast"
+      expected_slots: {time_scope: "tomorrow"}
+    - text: "explain quantum computing briefly"
+      expected_slots: {topic: "quantum computing briefly"}
+    - text: "where is my phone"
+      expected_slots: {topic: "my phone"}
+    - text: "what's on my calendar for Friday"
+      expected_slots: {time_scope: "friday"}
+    - text: "what is the temperature in Delhi"
+      expected_slots: {target: "Delhi"}
+    - text: "tell me about the latest news"
+      expected_slots: {topic: "latest news"}
+    - text: "what's the humidity today"
+      expected_slots: {time_scope: "today"}
+    - text: "how many calories in an apple"
+      expected_slots: {topic: "calories in an apple"}
+    - text: "check the Wi-Fi status"
+      expected_slots: {topic: "wi-fi status"}
+    - text: "what is the distance to the garage"
+      expected_slots: {topic: "distance to the garage"}
+
+  device_control:
+    - text: "Peaches, turn on the bedroom lights"
+      expected_slots: {action: "turn_on", device: "lights", location: "bedroom"}
+    - text: "switch off the fan"
+      expected_slots: {action: "switch_off", device: "fan"}
+    - text: "set the AC temperature to 22 degrees"
+      expected_slots: {action: "set", device: "ac", value: "22 degrees"}
+    - text: "dim the living room lamp to 30 percent"
+      expected_slots: {action: "dim", device: "lamp", location: "living_room", value: "30 percent"}
+    - text: "mute the TV"
+      expected_slots: {action: "mute", device: "tv"}
+    - text: "lock the front door"
+      expected_slots: {action: "lock", device: "front_door"}
+    - text: "increase speaker volume"
+      expected_slots: {action: "increase", device: "speaker"}
+    - text: "open the garage door"
+      expected_slots: {action: "open", device: "garage_door"}
+    - text: "turn off all lights in the kitchen"
+      expected_slots: {action: "turn_off", device: "lights", location: "kitchen"}
+    - text: "start the coffee maker"
+      expected_slots: {action: "start", device: "coffee_maker"}
+    - text: "unlock the front door"
+      expected_slots: {action: "unlock", device: "front_door"}
+    - text: "close the blinds"
+      expected_slots: {action: "close", device: "blinds"}
+    - text: "turn on the heater in the bathroom"
+      expected_slots: {action: "turn_on", device: "heater", location: "bathroom"}
+    - text: "set thermostat to 24 degrees"
+      expected_slots: {action: "set", device: "thermostat", value: "24 degrees"}
+    - text: "stop the washing machine"
+      expected_slots: {action: "stop", device: "washing_machine"}
+
+  reminder_schedule:
+    - text: "Peaches, remind me to take medicine at 8 pm"
+      expected_slots: {task: "take medicine", time: "at 8 pm"}
+    - text: "set an alarm for 6:30 am every weekday"
+      expected_slots: {time: "for 6:30 am", repeat: "every weekday"}
+    - text: "set a timer for 10 minutes"
+      expected_slots: {time: "for 10 minutes"}
+    - text: "schedule a meeting with Raj tomorrow at 3 pm"
+      expected_slots: {time: "tomorrow at 3 pm"}
+    - text: "remind me to call mom every Sunday"
+      expected_slots: {task: "call mom", repeat: "every sunday"}
+    - text: "don't let me forget to lock the gate tonight"
+      expected_slots: {time: "tonight"}
+    - text: "wake me up at 7 am"
+      expected_slots: {time: "at 7 am"}
+    - text: "add a reminder to water the plants"
+      expected_slots: {task: "water the plants"}
+    - text: "remind me in 30 minutes to check the oven"
+      expected_slots: {time: "in 30 minutes"}
+    - text: "set a daily alarm for 6 am"
+      expected_slots: {repeat: "daily", time: "for 6 am"}
+    - text: "remind me to submit the report tomorrow"
+      expected_slots: {time: "tomorrow"}
+    - text: "set a timer for 5 minutes"
+      expected_slots: {time: "for 5 minutes"}
+    - text: "schedule backup every night"
+      expected_slots: {repeat: "every night"}
+    - text: "wake me up at 5:45 am"
+      expected_slots: {time: "at 5:45 am"}
+    - text: "remind me to stretch every hour"
+      expected_slots: {task: "stretch every hour"}
+
+  communication:
+    - text: "Peaches, text mom that I'll be late"
+      expected_slots: {recipient: "mom", message: "i'll be late"}
+    - text: "send a WhatsApp message to Arjun saying I reached safely"
+      expected_slots: {channel: "whatsapp", recipient: "arjun", message: "i reached safely"}
+    - text: "call Dr. Sharma"
+      expected_slots: {channel: "call"}
+    - text: "email the report to the manager"
+      expected_slots: {channel: "email", recipient: "manager"}
+    - text: "tell Priya dinner is ready"
+      expected_slots: {recipient: "priya", message: "dinner is ready"}
+    - text: "send an SMS to Rahul: meeting moved to 4 pm"
+      expected_slots: {channel: "sms", recipient: "rahul", message: "meeting moved to 4 pm"}
+    - text: "notify the team on Slack that the build passed"
+      expected_slots: {channel: "slack", recipient: "team", message: "the build passed"}
+    - text: "message dad good morning"
+      expected_slots: {recipient: "dad", message: "good morning"}
+    - text: "send an email to Neha saying please review the PR"
+      expected_slots: {channel: "email", recipient: "neha", message: "please review the pr"}
+    - text: "text Alex I am outside"
+      expected_slots: {recipient: "alex", message: "i am outside"}
+    - text: "call mom"
+      expected_slots: {channel: "call", recipient: "mom"}
+    - text: "tell Vikram to bring the laptop"
+      expected_slots: {recipient: "vikram"}
+    - text: "send a WhatsApp message to Sara saying happy birthday"
+      expected_slots: {channel: "whatsapp", recipient: "sara", message: "happy birthday"}
+    - text: "notify Kiran that the parcel arrived"
+      expected_slots: {recipient: "kiran", message: "the parcel arrived"}
+    - text: "message Rohan on Slack: deploying now"
+      expected_slots: {channel: "slack", recipient: "rohan", message: "deploying now"}
+
+  status_monitor:
+    - text: "Peaches, alert me if the battery drops below 15 percent"
+      expected_slots: {action: "alert", what_to_watch: "battery", threshold: "below 15 percent"}
+    - text: "monitor CPU temperature and warn if over 75 degrees"
+      expected_slots: {what_to_watch: "cpu temperature", action: "warn", threshold: "over 75 degrees"}
+    - text: "watch the front door camera for motion"
+      expected_slots: {what_to_watch: "front door camera", threshold: "motion"}
+    - text: "notify me when the water tank is full"
+      expected_slots: {action: "notify", what_to_watch: "water tank", threshold: "full"}
+    - text: "keep an eye on server latency above 500 ms"
+      expected_slots: {what_to_watch: "server latency", threshold: "above 500 ms"}
+    - text: "warn me if room humidity exceeds 80 percent"
+      expected_slots: {action: "warn", what_to_watch: "room humidity", threshold: "exceeds 80 percent"}
+    - text: "track the download and ping me when it finishes"
+      expected_slots: {what_to_watch: "download", action: "ping", threshold: "finishes"}
+    - text: "alert if smoke is detected in the kitchen"
+      expected_slots: {action: "alert", what_to_watch: "smoke", threshold: "detected"}
+    - text: "monitor disk usage above 90 percent"
+      expected_slots: {what_to_watch: "disk usage", threshold: "above 90 percent"}
+    - text: "alert me if memory goes over 85 percent"
+      expected_slots: {action: "alert", threshold: "over 85 percent"}
+    - text: "watch the garage door for motion"
+      expected_slots: {what_to_watch: "garage door", threshold: "motion"}
+    - text: "warn if CPU load exceeds 95 percent"
+      expected_slots: {action: "warn", what_to_watch: "cpu load", threshold: "exceeds 95 percent"}
+    - text: "notify me if temperature drops below 10 degrees"
+      expected_slots: {action: "notify", what_to_watch: "temperature", threshold: "below 10 degrees"}
+    - text: "track battery level below 20 percent"
+      expected_slots: {what_to_watch: "battery level", threshold: "below 20 percent"}
+    - text: "alert me when the laundry finishes"
+      expected_slots: {action: "alert", what_to_watch: "laundry", threshold: "finishes"}
+
+  general_unclear:
+    - text: "purple elephants dance on Tuesday"
+    - text: "Peaches, blah blah blah"
+    - text: "do the thing with the stuff"
+    - text: "hello there nice weather isn't it"
+    - text: "asdfghjkl"
+    - text: "I like turtles and pizza"
+    - text: "maybe later when the moon rises"
+    - text: "sing me a song about bicycles"
+    - text: "why do birds suddenly appear"
+    - text: "banana hammock quantum toaster"
+    - text: "Peaches, tell me a joke"
+    - text: "what is the meaning of life"
+    - text: "once upon a time in a galaxy far away"
+    - text: "hmm let me think about that"
+    - text: "testing one two three four"
+    - text: "red balloons floating in the sky"
+    - text: "can cats play chess on Mars"
+    - text: "uhhhh nothing never mind"
+    - text: "chocolate cake recipe with strawberries"
+    - text: "Peaches"

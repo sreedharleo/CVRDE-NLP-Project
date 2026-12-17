@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peaches — Voice Command Router</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>Peaches</h1>
+      <span class="subtitle">Offline Voice Command Router</span>
+    </div>
+    <div class="topbar-controls">
+      <label class="toggle-label" title="Enable optional local LLM fallback (off by default)">
+        <input type="checkbox" id="llmToggle" />
+        <span>Local LLM Fallback</span>
+      </label>
+      <span id="statusBadge" class="status-badge">Ready</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Section -->
+    <section class="card input-card">
+      <div class="mic-row">
+        <button id="micBtn" class="mic-btn" type="button" aria-label="Toggle microphone">
+          <span class="mic-icon">🎙️</span>
+          <span id="micBtnText">Start Voice Command</span>
+        </button>
+        <canvas id="waveform" width="420" height="56"></canvas>
+      </div>
+
+      <div id="liveTranscriptBox" class="live-transcript hidden">
+        <span class="label">Live transcript:</span>
+        <span id="liveTranscriptText"></span>
+      </div>
+
+      <form id="textForm" class="text-form">
+        <input
+          id="textInput"
+          type="text"
+          placeholder='Type a command to test (e.g. "Peaches, get me some water")...'
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary">Classify</button>
+      </form>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <!-- Results Grid -->
+    <div class="grid-two">
+      <!-- Bucket & Confidence -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Classification</h2>
+          <span id="wakeWordPill" class="pill hidden">wake: peaches</span>
+        </div>
+
+        <div class="bucket-display">
+          <div id="bucketLabel" class="bucket-label">—</div>
+          <div class="confidence-row">
+            <div class="confidence-track">
+              <div id="confidenceBar" class="confidence-fill" style="width: 0%"></div>
+            </div>
+            <span id="confidenceVal" class="confidence-val">0%</span>
+          </div>
+          <div id="runnerUp" class="runner-up">Runner-up: —</div>
+        </div>
+
+        <div id="clarificationBox" class="clarification-box hidden">
+          <strong>Clarification needed:</strong>
+          <span id="clarificationText"></span>
+        </div>
+
+        <!-- Stage Timings -->
+        <div class="timings-grid">
+          <div class="timing-chip"><span>STT</span><strong id="tStt">0 ms</strong></div>
+          <div class="timing-chip"><span>Classify</span><strong id="tClassify">0 ms</strong></div>
+          <div class="timing-chip"><span>Extract</span><strong id="tExtract">0 ms</strong></div>
+          <div class="timing-chip total"><span>Total</span><strong id="tTotal">0 ms</strong></div>
+        </div>
+      </section>
+
+      <!-- Editable Template Form -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Filled Template</h2>
+          <span id="missingBadge" class="pill warn hidden">Missing required</span>
+        </div>
+        <form id="templateForm" class="template-form">
+          <p class="muted">Submit a command to inspect and edit its template fields.</p>
+        </form>
+      </section>
+    </div>
+
+    <!-- Full JSON Output -->
+    <section class="card">
+      <div class="card-header">
+        <h2>JSON Output</h2>
+        <div class="btn-group">
+          <button id="copyJsonBtn" class="btn-secondary" type="button">Copy JSON</button>
+          <button id="downloadJsonBtn" class="btn-secondary" type="button">Download</button>
+        </div>
+      </div>
+      <pre id="jsonOutput" class="json-pre">{}</pre>
+    </section>
+
+    <!-- History Table -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Command History</h2>
+        <div class="btn-group">
+          <select id="historyFilter" class="select-dark" aria-label="Filter history by bucket">
+            <option value="">All buckets</option>
+            <option value="fetch_deliver">fetch_deliver</option>
+            <option value="navigate_move">navigate_move</option>
+            <option value="information_query">information_query</option>
+            <option value="device_control">device_control</option>
+            <option value="reminder_schedule">reminder_schedule</option>
+            <option value="communication">communication</option>
+            <option value="status_monitor">status_monitor</option>
+            <option value="general_unclear">general_unclear</option>
+          </select>
+          <button id="refreshHistoryBtn" class="btn-secondary" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Mode</th>
+              <th>Raw Text</th>
+              <th>Bucket</th>
+              <th>Conf</th>
+              <th>Total (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="6" class="muted">No commands recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

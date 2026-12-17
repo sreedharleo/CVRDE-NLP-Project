@@ -1,0 +1,299 @@
+settings:
+  wake_word: "peaches"
+  confidence_threshold: 0.42
+  embedding_model: "all-MiniLM-L6-v2"
+  spacy_model: "en_core_web_sm"
+  use_llm_fallback: false
+  filler_words:
+    - "um"
+    - "uh"
+    - "like"
+    - "please"
+    - "hey"
+    - "hi"
+    - "ok"
+    - "okay"
+    - "well"
+    - "actually"
+    - "basically"
+    - "just"
+    - "can you"
+    - "could you"
+    - "would you"
+
+buckets:
+  fetch_deliver:
+    description: "Fetch, bring, get, or deliver an item from a source to a destination."
+    required_fields:
+      - item
+      - variant
+      - destination
+    optional_fields:
+      - quantity
+      - source
+      - deadline
+      - distance_m
+      - priority
+    defaults:
+      quantity: 1
+      destination: "speaker_location"
+      deadline: "asap"
+      priority: "normal"
+    clarification_questions:
+      item: "What item would you like me to fetch?"
+      variant: "Which variant or type of {item} do you want?"
+      variant_by_item:
+        water: "RO or normal water?"
+        coffee: "Black coffee, espresso, or with milk?"
+        tea: "Green tea, masala chai, or black tea?"
+        medicine: "Which specific medicine do you need?"
+      destination: "Where should I bring it?"
+    keywords:
+      - "get"
+      - "bring"
+      - "fetch"
+      - "deliver"
+      - "grab"
+      - "hand me"
+      - "pass me"
+      - "pick up"
+      - "thirsty"
+      - "hungry"
+    examples:
+      - "get me some water"
+      - "bring me a glass of cold water"
+      - "I'm thirsty"
+      - "fetch the parcel from the front door"
+      - "deliver this folder to the lab"
+      - "grab two bottles of juice from the kitchen"
+      - "get me my charger from the bedroom"
+      - "bring coffee to the desk"
+      - "pick up the medicine from the table"
+      - "hand me the screwdriver"
+      - "can you bring three notebooks to room 2"
+      - "get me something to eat"
+
+  navigate_move:
+    description: "Move, go, navigate, or travel to a destination."
+    required_fields:
+      - destination
+    optional_fields:
+      - route_preference
+      - speed
+      - deadline
+    defaults:
+      route_preference: "shortest"
+      speed: "normal"
+      deadline: "asap"
+    clarification_questions:
+      destination: "Where would you like me to go?"
+    keywords:
+      - "go to"
+      - "move to"
+      - "navigate"
+      - "head to"
+      - "walk to"
+      - "come here"
+      - "follow me"
+      - "return to"
+      - "dock"
+      - "patrol"
+    examples:
+      - "go to the kitchen"
+      - "move to the living room slowly"
+      - "navigate to charging dock via the hallway"
+      - "head to the main entrance"
+      - "come here right now"
+      - "walk to the conference room"
+      - "return to base immediately"
+      - "patrol the corridor"
+      - "take the scenic route to the garden"
+      - "move fast to the garage"
+
+  information_query:
+    description: "Ask for information, facts, weather, time, definitions, or status."
+    required_fields:
+      - topic
+    optional_fields:
+      - target
+      - time_scope
+    defaults:
+      time_scope: "current"
+    clarification_questions:
+      topic: "What information would you like to know?"
+    keywords:
+      - "what is"
+      - "what's"
+      - "who is"
+      - "when"
+      - "where is"
+      - "how"
+      - "tell me about"
+      - "explain"
+      - "check"
+      - "weather"
+      - "time"
+      - "temperature"
+      - "news"
+    examples:
+      - "what is the weather today"
+      - "tell me the current time"
+      - "who is the prime minister of India"
+      - "what is the battery level"
+      - "how far is the kitchen"
+      - "check tomorrow's forecast"
+      - "explain quantum computing briefly"
+      - "where is my phone"
+      - "what's on my calendar for Friday"
+      - "how many calories in an apple"
+
+  device_control:
+    description: "Control smart devices, appliances, lights, fans, AC, or volume."
+    required_fields:
+      - device
+      - action
+    optional_fields:
+      - value
+      - location
+    defaults:
+      location: "speaker_location"
+    clarification_questions:
+      device: "Which device do you want to control?"
+      action: "What should I do with the {device}?"
+    keywords:
+      - "turn on"
+      - "turn off"
+      - "switch on"
+      - "switch off"
+      - "set"
+      - "dim"
+      - "brighten"
+      - "increase"
+      - "decrease"
+      - "mute"
+      - "unmute"
+      - "open"
+      - "close"
+      - "lock"
+      - "unlock"
+      - "start"
+      - "stop"
+    examples:
+      - "turn on the bedroom lights"
+      - "switch off the fan"
+      - "set the AC temperature to 22 degrees"
+      - "dim the living room lamp to 30 percent"
+      - "mute the TV"
+      - "lock the front door"
+      - "increase speaker volume"
+      - "open the garage door"
+      - "turn off all lights in the kitchen"
+      - "start the coffee maker"
+
+  reminder_schedule:
+    description: "Set reminders, alarms, timers, or scheduled events."
+    required_fields:
+      - task
+      - time
+    optional_fields:
+      - repeat
+    defaults:
+      repeat: "none"
+    clarification_questions:
+      task: "What should I remind you about?"
+      time: "When should I remind you?"
+    keywords:
+      - "remind"
+      - "reminder"
+      - "alarm"
+      - "timer"
+      - "schedule"
+      - "don't let me forget"
+      - "wake me"
+    examples:
+      - "remind me to take medicine at 8 pm"
+      - "set an alarm for 6:30 am every weekday"
+      - "set a timer for 10 minutes"
+      - "schedule a meeting with Raj tomorrow at 3 pm"
+      - "remind me to call mom every Sunday"
+      - "don't let me forget to lock the gate tonight"
+      - "wake me up at 7 am"
+      - "add a reminder to water the plants"
+      - "remind me in 30 minutes to check the oven"
+
+  communication:
+    description: "Send a message, call, email, or notify a person."
+    required_fields:
+      - recipient
+      - message
+    optional_fields:
+      - channel
+    defaults:
+      channel: "default"
+    clarification_questions:
+      recipient: "Who should I send this to?"
+      message: "What message would you like to send to {recipient}?"
+    keywords:
+      - "send"
+      - "text"
+      - "message"
+      - "call"
+      - "email"
+      - "tell"
+      - "notify"
+      - "whatsapp"
+      - "sms"
+    examples:
+      - "text mom that I'll be late"
+      - "send a WhatsApp message to Arjun saying I reached safely"
+      - "call Dr. Sharma"
+      - "email the report to the manager"
+      - "tell Priya dinner is ready"
+      - "send an SMS to Rahul: meeting moved to 4 pm"
+      - "notify the team on Slack that the build passed"
+      - "message dad good morning"
+
+  status_monitor:
+    description: "Monitor a sensor, metric, system, or condition and alert on a threshold."
+    required_fields:
+      - what_to_watch
+      - threshold
+    optional_fields:
+      - action
+    defaults:
+      action: "alert"
+    clarification_questions:
+      what_to_watch: "What should I monitor?"
+      threshold: "At what threshold or condition should I trigger?"
+    keywords:
+      - "monitor"
+      - "watch"
+      - "alert"
+      - "notify me if"
+      - "warn"
+      - "track"
+      - "keep an eye on"
+      - "if battery"
+      - "if temperature"
+    examples:
+      - "alert me if the battery drops below 15 percent"
+      - "monitor CPU temperature and warn if over 75 degrees"
+      - "watch the front door camera for motion"
+      - "notify me when the water tank is full"
+      - "keep an eye on server latency above 500 ms"
+      - "warn me if room humidity exceeds 80 percent"
+      - "track the download and ping me when it finishes"
+      - "alert if smoke is detected in the kitchen"
+
+  general_unclear:
+    description: "Catch-all bucket for off-topic, unclear, or low-confidence commands."
+    required_fields: []
+    optional_fields:
+      - raw_text
+      - best_guess_bucket
+      - confidence
+    defaults: {}
+    clarification_questions:
+      general: "I didn't quite understand that. Could you rephrase your command?"
+    keywords: []
+    examples: []

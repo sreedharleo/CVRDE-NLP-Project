@@ -1,0 +1,73 @@
+# Context lookup tables for distances (in meters) and default item sources
+
+speaker_default_location: "living_room"
+
+locations:
+  living_room:
+    distance_m: 0.0
+    aliases: ["here", "speaker_location", "lounge", "hall"]
+  kitchen:
+    distance_m: 8.5
+    aliases: ["pantry", "dining"]
+  bedroom:
+    distance_m: 12.0
+    aliases: ["master bedroom", "bed room"]
+  bathroom:
+    distance_m: 10.0
+    aliases: ["washroom", "restroom"]
+  front_door:
+    distance_m: 6.0
+    aliases: ["entrance", "main door", "door", "gate"]
+  garage:
+    distance_m: 18.0
+    aliases: ["parking"]
+  garden:
+    distance_m: 22.0
+    aliases: ["yard", "balcony", "patio"]
+  conference_room:
+    distance_m: 15.0
+    aliases: ["meeting room", "office", "desk", "lab"]
+  charging_dock:
+    distance_m: 4.0
+    aliases: ["dock", "base", "station"]
+
+items:
+  water:
+    nearest_source: "kitchen"
+    default_variant: null
+  coffee:
+    nearest_source: "kitchen"
+    default_variant: null
+  tea:
+    nearest_source: "kitchen"
+    default_variant: null
+  juice:
+    nearest_source: "kitchen"
+    default_variant: "orange"
+  snack:
+    nearest_source: "kitchen"
+    default_variant: "biscuits"
+  food:
+    nearest_source: "kitchen"
+    default_variant: null
+  medicine:
+    nearest_source: "bedroom"
+    default_variant: null
+  charger:
+    nearest_source: "bedroom"
+    default_variant: "usb-c"
+  parcel:
+    nearest_source: "front_door"
+    default_variant: "standard"
+  keys:
+    nearest_source: "front_door"
+    default_variant: "house"
+  screwdriver:
+    nearest_source: "garage"
+    default_variant: "phillips"
+  notebook:
+    nearest_source: "conference_room"
+    default_variant: "ruled"
+  folder:
+    nearest_source: "conference_room"
+    default_variant: "document"
